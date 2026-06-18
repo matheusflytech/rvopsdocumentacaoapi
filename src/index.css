@@ -1,0 +1,68 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0B0D1A;
+  --surface: #111326;
+  --card: #161929;
+  --card2: #1C1F35;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --orange: #E85D26;
+  --orange2: rgba(232,93,38,0.15);
+  --orange3: rgba(232,93,38,0.08);
+  --white: #FFFFFF;
+  --text: #D8DBF0;
+  --text2: #8B90A7;
+  --text3: #555B78;
+  --green: #22C55E;
+  --green2: rgba(34,197,94,0.12);
+  --blue: #60A5FA;
+  --blue2: rgba(96,165,250,0.12);
+  --red: #F87171;
+  --sidebar-w: 220px;
+  --header-h: 52px;
+  --radius: 10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+input, textarea {
+  background: rgba(232,93,38,0.08);
+  border: 1px solid var(--orange);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+  padding: 2px 8px;
+  width: 100%;
+}
+
+input:focus, textarea:focus { box-shadow: 0 0 0 2px rgba(232,93,38,0.25); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.2s ease; }
+
+@media print {
+  .no-print { display: none !important; }
+  .sidebar { display: none !important; }
+  .main-wrap { margin-left: 0 !important; }
+  body { background: white !important; color: black !important; }
+  .section-card { background: white !important; box-shadow: none !important; border: 1px solid #e5e7eb !important; break-inside: avoid; }
+  .cover-card { background: #0B0D1A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  thead tr { background: #0B0D1A !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
